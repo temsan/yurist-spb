@@ -190,11 +190,265 @@ document.querySelectorAll('a[href^="tel:"]').forEach(a => a.addEventListener('cl
 if (mail) mail.addEventListener('click', () => ym(114072906, 'reachGoal', 'email'));
 </script>
 
+
+<!-- yurist-chat:start -->
 <style>
-.lead-fab{position:fixed;right:18px;bottom:18px;z-index:1000;display:inline-flex;align-items:center;padding:14px 22px;border-radius:999px;background:var(--brass,#b8925a);color:#fff;font:600 16px/1 Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.lead-fab:hover{filter:brightness(.9)}
-@media(max-width:640px){.lead-fab{right:12px;bottom:12px;padding:12px 16px;font-size:15px}}
+.lc-root{--lc-ink:#12141a;--lc-ivory:#f3eee4;--lc-paper:#faf7f1;--lc-brass:#b8925a;--lc-brass-hi:#d6b27a;--lc-text:#22252d;--lc-muted:#6c6f78;--lc-line:#e3dccd;--lc-oxblood:#7d2230;font-family:var(--sans,'Manrope','Segoe UI',Arial,sans-serif);color:var(--lc-text)}
+.lc-fab[hidden],.lc-panel[hidden],.lc-typing[hidden],.lc-done[hidden],.lc-note[hidden],.lc-form[hidden],.lc-foot[hidden]{display:none!important}
+.lc-fab{position:fixed;right:18px;bottom:18px;z-index:1200;display:inline-flex;align-items:center;gap:9px;padding:15px 24px;border:0;border-radius:999px;background:var(--lc-brass,#b8925a);color:#fff;font:600 16px/1 var(--sans,'Manrope',system-ui,sans-serif);letter-spacing:.01em;cursor:pointer;box-shadow:0 12px 34px rgba(18,20,26,.3);transition:transform .2s,background .2s,box-shadow .2s}
+.lc-fab:hover{background:#a8824b;transform:translateY(-1px);box-shadow:0 16px 38px rgba(18,20,26,.34)}
+.lc-fab:focus-visible{outline:2px solid var(--lc-brass-hi,#d6b27a);outline-offset:3px}
+.lc-fab .lc-fab-arrow{font-size:17px;line-height:1;transition:transform .2s}
+.lc-fab:hover .lc-fab-arrow{transform:translateX(3px)}
+.lc-panel{position:fixed;right:18px;bottom:86px;z-index:1300;display:flex;flex-direction:column;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 108px));min-height:380px;background:var(--lc-paper,#faf7f1);border:1px solid var(--lc-line,#e3dccd);border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(18,20,26,.3),0 2px 8px rgba(18,20,26,.08);animation:lc-in .22s ease-out}
+@keyframes lc-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.lc-panel{animation:none}.lc-fab,.lc-fab .lc-fab-arrow{transition:none}}
+.lc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;background:var(--lc-ink,#12141a);color:var(--lc-ivory,#f3eee4)}
+.lc-head-text{min-width:0}
+.lc-title{font:600 23px/1.05 var(--serif,'Cormorant Garamond',Georgia,serif);letter-spacing:.01em;color:var(--lc-ivory,#f3eee4)}
+.lc-sub{margin-top:5px;font:600 10px/1.2 var(--sans,'Manrope',system-ui,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--lc-brass-hi,#d6b27a)}
+.lc-close{flex:none;width:34px;height:34px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:transparent;color:var(--lc-ivory,#f3eee4);font:300 24px/1 var(--sans,'Manrope',system-ui,sans-serif);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 0 3px}
+.lc-close:hover{background:rgba(255,255,255,.1)}
+.lc-close:focus-visible{outline:2px solid var(--lc-brass-hi,#d6b27a);outline-offset:2px}
+.lc-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 8px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(180deg,#f5f0e6 0%,#f3eee4 100%);scrollbar-width:thin;scrollbar-color:#cfc6b4 transparent}
+.lc-msg{max-width:86%;padding:10px 14px;border-radius:16px;font:500 14.5px/1.5 var(--sans,'Manrope','Segoe UI',Arial,sans-serif);white-space:pre-wrap;overflow-wrap:anywhere;animation:lc-msg-in .18s ease-out}
+@keyframes lc-msg-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.lc-msg{animation:none}}
+.lc-msg-assistant{align-self:flex-start;background:#fff;border:1px solid var(--lc-line,#e3dccd);border-bottom-left-radius:5px;color:var(--lc-text,#22252d)}
+.lc-msg-user{align-self:flex-end;background:var(--lc-ink,#12141a);color:var(--lc-ivory,#f3eee4);border-bottom-right-radius:5px}
+.lc-msg-system{align-self:center;max-width:96%;padding:4px 6px;background:transparent;color:var(--lc-muted,#6c6f78);font:500 12.5px/1.45 var(--sans,'Manrope',system-ui,sans-serif);text-align:center}
+.lc-typing{align-self:flex-start;display:inline-flex;gap:5px;margin:0 16px 4px;padding:11px 14px;border:1px solid var(--lc-line,#e3dccd);border-radius:16px;border-bottom-left-radius:5px;background:#fff}
+.lc-typing span{width:6px;height:6px;border-radius:50%;background:var(--lc-brass,#b8925a);animation:lc-bounce 1.2s infinite ease-in-out}
+.lc-typing span:nth-child(2){animation-delay:.15s}.lc-typing span:nth-child(3){animation-delay:.3s}
+@keyframes lc-bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.lc-typing span{animation:none;opacity:.8}}
+.lc-form{display:flex;align-items:flex-end;gap:9px;padding:11px 12px 8px;background:var(--lc-paper,#faf7f1);border-top:1px solid var(--lc-line,#e3dccd)}
+.lc-input{flex:1;min-height:44px;max-height:112px;resize:none;border:1px solid var(--lc-line,#e3dccd);border-radius:16px;background:#fff;color:var(--lc-text,#22252d);padding:11px 14px;font:500 14.5px/1.45 var(--sans,'Manrope','Segoe UI',Arial,sans-serif);outline:none;overflow-y:auto;box-shadow:inset 0 1px 2px rgba(18,20,26,.03)}
+.lc-input::placeholder{color:#9a9aa2}
+.lc-input:focus{border-color:var(--lc-brass,#b8925a);box-shadow:0 0 0 3px rgba(184,146,90,.14)}
+.lc-input:disabled{opacity:.55}
+.lc-send{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--lc-brass,#b8925a);color:#fff;font-size:19px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,opacity .2s}
+.lc-send:hover:not(:disabled){background:#a3804b}
+.lc-send:disabled{opacity:.4;cursor:default}
+.lc-send:focus-visible,.lc-new:focus-visible{outline:2px solid var(--lc-brass,#b8925a);outline-offset:2px}
+.lc-foot{padding:5px 16px 12px;background:var(--lc-paper,#faf7f1);color:var(--lc-muted,#6c6f78);font:500 11px/1.45 var(--sans,'Manrope',system-ui,sans-serif)}
+.lc-foot a{color:var(--lc-brass,#b8925a);text-decoration:underline;text-underline-offset:2px}
+.lc-foot a:hover{color:#8f6e3f}
+.lc-note{margin:0 12px 8px;padding:9px 12px;border-radius:12px;background:#f8e9e4;border:1px solid #eccfc6;color:#7d2230;font:500 12.5px/1.45 var(--sans,'Manrope',system-ui,sans-serif)}
+.lc-done{padding:18px 18px 20px;background:var(--lc-paper,#faf7f1);border-top:1px solid var(--lc-line,#e3dccd);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lc-done-text{font:500 14px/1.5 var(--sans,'Manrope','Segoe UI',Arial,sans-serif);color:var(--lc-text,#22252d)}
+.lc-new{border:1px solid var(--lc-brass,#b8925a);background:transparent;color:var(--lc-ink,#12141a);border-radius:999px;padding:10px 20px;font:600 13px/1 var(--sans,'Manrope',system-ui,sans-serif);cursor:pointer}
+.lc-new:hover{background:var(--lc-brass,#b8925a);color:#fff}
+@media (max-width:640px){.lc-fab{right:12px;bottom:12px;padding:13px 19px;font-size:15px}.lc-panel{right:12px;left:12px;bottom:76px;width:auto;height:min(600px,calc(100vh - 92px));min-height:320px;border-radius:22px}.lc-body{padding:14px 12px 6px}.lc-head{padding:14px 16px}.lc-title{font-size:21px}}
+
 </style>
-<a class="lead-fab" href="https://forms.yandex.ru/u/6b33d76dc45c07aff7e6314f/" target="_blank" rel="noopener" onclick="if(window.ym)ym(114072906,'reachGoal','lead_form')">Оставить заявку →</a>
+<div class="lc-root" id="lcRoot">
+  <button class="lc-fab" id="lcFab" type="button" aria-haspopup="dialog" aria-controls="lcPanel">Оставить заявку <span class="lc-fab-arrow" aria-hidden="true">→</span></button>
+  <section class="lc-panel" id="lcPanel" role="dialog" aria-modal="false" aria-label="Чат с помощником Юрия" hidden>
+    <header class="lc-head">
+      <div class="lc-head-text">
+        <div class="lc-title">Юрист Юрий</div>
+        <div class="lc-sub">онлайн-помощник · Санкт-Петербург</div>
+      </div>
+      <button class="lc-close" id="lcClose" type="button" aria-label="Закрыть чат">×</button>
+    </header>
+    <div class="lc-body" id="lcBody" aria-live="polite"></div>
+    <div class="lc-typing" id="lcTyping" hidden aria-label="Помощник печатает"><span></span><span></span><span></span></div>
+    <div class="lc-note" id="lcNote" hidden role="alert"></div>
+    <form class="lc-form" id="lcForm" autocomplete="off">
+      <textarea class="lc-input" id="lcInput" rows="1" maxlength="1500" placeholder="Опишите, что случилось…" aria-label="Сообщение"></textarea>
+      <button class="lc-send" type="submit" id="lcSend" aria-label="Отправить сообщение">→</button>
+    </form>
+    <div class="lc-foot" id="lcFoot">Нажимая «Отправить», вы соглашаетесь на обработку персональных данных. <a href="https://forms.yandex.ru/u/6b33d76dc45c07aff7e6314f/" target="_blank" rel="noopener">Заполнить форму</a></div>
+    <div class="lc-done" id="lcDone" hidden>
+      <div class="lc-done-text">Заявка передана Юрию. Он свяжется с вами в рабочее время.</div>
+      <button class="lc-new" id="lcNew" type="button">Задать ещё вопрос</button>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var CFG = { endpoint: "https://script.google.com/macros/s/AKfycbw7oeVnjNh_ME3eontQF9vArlVmxtPO0xpMYLWpksI32MDRbF0RSbnROA-JOkBShTKV/exec", token: "74553d474698b26222b40aeffff8e8a0" };
+  var STORAGE_KEY = 'yurist_chat_v1';
+  var GREETING = 'Здравствуйте. Я помощник Юрия. Опишите, что случилось — я передам ему.';
+  var MAX_HISTORY = 24;
+
+  var root = document.getElementById('lcRoot');
+  if (!root) return;
+  var fab = document.getElementById('lcFab');
+  var panel = document.getElementById('lcPanel');
+  var closeBtn = document.getElementById('lcClose');
+  var body = document.getElementById('lcBody');
+  var typing = document.getElementById('lcTyping');
+  var form = document.getElementById('lcForm');
+  var input = document.getElementById('lcInput');
+  var sendBtn = document.getElementById('lcSend');
+  var note = document.getElementById('lcNote');
+  var doneBox = document.getElementById('lcDone');
+  var newBtn = document.getElementById('lcNew');
+  var foot = document.getElementById('lcFoot');
+
+  var state = { messages: [], done: false, sessionId: null };
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      if (saved && Array.isArray(saved.messages)) {
+        state.messages = saved.messages.filter(function (m) {
+          return m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content;
+        }).map(function (m) { return { role: m.role, content: m.content }; });
+        state.done = saved.done === true;
+        state.sessionId = typeof saved.sessionId === 'string' ? saved.sessionId : null;
+      }
+    }
+  } catch (e) {}
+  if (!state.messages.length) state.messages = [{ role: 'assistant', content: GREETING }];
+  if (!state.sessionId) {
+    state.sessionId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('s-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10));
+  }
+
+  var busy = false;
+
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function scrollBottom() {
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function bubble(role, text) {
+    var d = document.createElement('div');
+    d.className = 'lc-msg lc-msg-' + role;
+    d.textContent = text;
+    body.appendChild(d);
+    return d;
+  }
+
+  function render() {
+    body.innerHTML = '';
+    state.messages.forEach(function (m) { bubble(m.role, m.content); });
+    var finished = state.done;
+    form.hidden = finished;
+    foot.hidden = finished;
+    doneBox.hidden = !finished;
+    note.hidden = true;
+    input.disabled = finished || busy;
+    sendBtn.disabled = finished || busy;
+    typing.hidden = !busy;
+    if (!finished) fab.innerHTML = state.messages.length > 1 ? 'Продолжить чат <span class="lc-fab-arrow" aria-hidden="true">→</span>' : 'Оставить заявку <span class="lc-fab-arrow" aria-hidden="true">→</span>';
+    scrollBottom();
+  }
+
+  function autoGrow() {
+    input.style.height = 'auto';
+    var h = Math.min(input.scrollHeight, 112);
+    input.style.height = Math.max(h, 44) + 'px';
+  }
+
+  function openPanel() {
+    panel.hidden = false;
+    fab.hidden = true;
+    root.classList.add('lc-open');
+    if (window.ym) { try { ym(114072906, 'reachGoal', 'lead_chat_open'); } catch (e) {} }
+    render();
+    if (!state.done) {
+      window.setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 120);
+    }
+  }
+
+  function closePanel() {
+    panel.hidden = true;
+    fab.hidden = false;
+    root.classList.remove('lc-open');
+    try { fab.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function setBusy(b) {
+    busy = b;
+    input.disabled = b || state.done;
+    sendBtn.disabled = b || state.done;
+    typing.hidden = !b;
+    if (b) { note.hidden = true; scrollBottom(); }
+  }
+
+  function send() {
+    if (busy || state.done) return;
+    var text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    autoGrow();
+    note.hidden = true;
+    state.messages.push({ role: 'user', content: text });
+    render();
+    setBusy(true);
+    persist();
+
+    var history = state.messages.slice(-MAX_HISTORY);
+    var ctrl = null;
+    var timer = null;
+    try {
+      ctrl = new AbortController();
+      timer = window.setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 100000);
+    } catch (e) { ctrl = null; }
+
+    fetch(CFG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'chat', token: CFG.token, session_id: state.sessionId, messages: history, page: location.pathname }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      if (timer) window.clearTimeout(timer);
+      var d = null;
+      try { d = JSON.parse(t); } catch (e) {}
+      if (!d || !d.ok || !d.reply) throw new Error((d && d.error) || 'bad_response');
+      setBusy(false);
+      state.messages.push({ role: 'assistant', content: d.reply });
+      if (d.done) {
+        state.done = true;
+        if (window.ym) { try { ym(114072906, 'reachGoal', 'lead_form'); } catch (e) {} }
+      }
+      render();
+      persist();
+    }).catch(function () {
+      if (timer) window.clearTimeout(timer);
+      setBusy(false);
+      if (state.messages.length && state.messages[state.messages.length - 1].role === 'user') state.messages.pop();
+      render();
+      persist();
+      input.value = text;
+      autoGrow();
+      note.textContent = 'Не получилось отправить. Проверьте связь и попробуйте ещё раз или позвоните Юрию: +7 931 310-31-56.';
+      note.hidden = false;
+      scrollBottom();
+      try { input.focus({ preventScroll: true }); } catch (e) {}
+    });
+  }
+
+  fab.addEventListener('click', openPanel);
+  closeBtn.addEventListener('click', closePanel);
+  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); send(); });
+  input.addEventListener('input', autoGrow);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+  newBtn.addEventListener('click', function () {
+    state = {
+      messages: [{ role: 'assistant', content: GREETING }],
+      done: false,
+      sessionId: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('s-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10))
+    };
+    busy = false;
+    render();
+    persist();
+    try { input.focus({ preventScroll: true }); } catch (e) {}
+  });
+
+  render();
+})();
+
+</script>
+<!-- yurist-chat:end -->
 </body>
 </html>
