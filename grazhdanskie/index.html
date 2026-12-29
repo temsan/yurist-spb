@@ -189,5 +189,12 @@ if (mail) { const a = mail.dataset.u + '@' + mail.dataset.d; mail.href = 'mailto
 document.querySelectorAll('a[href^="tel:"]').forEach(a => a.addEventListener('click', () => ym(114072906, 'reachGoal', 'call')));
 if (mail) mail.addEventListener('click', () => ym(114072906, 'reachGoal', 'email'));
 </script>
+
+<style>
+.lead-fab{position:fixed;right:18px;bottom:18px;z-index:1000;display:inline-flex;align-items:center;padding:14px 22px;border-radius:999px;background:var(--brass,#b8925a);color:#fff;font:600 16px/1 Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.lead-fab:hover{filter:brightness(.9)}
+@media(max-width:640px){.lead-fab{right:12px;bottom:12px;padding:12px 16px;font-size:15px}}
+</style>
+<a class="lead-fab" href="https://forms.yandex.ru/u/6b33d76dc45c07aff7e6314f/" target="_blank" rel="noopener" onclick="if(window.ym)ym(114072906,'reachGoal','lead_form')">Оставить заявку →</a>
 </body>
 </html>
